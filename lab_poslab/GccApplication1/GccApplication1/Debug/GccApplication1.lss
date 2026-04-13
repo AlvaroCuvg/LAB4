@@ -1,0 +1,513 @@
+
+GccApplication1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000010  00800100  00000292  00000306  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         00000292  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .comment      00000030  00000000  00000000  00000316  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000348  2**2
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000050  00000000  00000000  00000388  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00000a19  00000000  00000000  000003d8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 0000074a  00000000  00000000  00000df1  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   00000472  00000000  00000000  0000153b  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  00000090  00000000  00000000  000019b0  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    000004b7  00000000  00000000  00001a40  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    0000037a  00000000  00000000  00001ef7  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 00000040  00000000  00000000  00002271  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+   8:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+   c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  10:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  14:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  18:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  1c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  20:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  24:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  28:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  2c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  30:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  34:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  38:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  3c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  40:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  44:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  48:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  4c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  50:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  54:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  58:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  5c:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  60:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+  64:	0c 94 49 00 	jmp	0x92	; 0x92 <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_copy_data>:
+  74:	11 e0       	ldi	r17, 0x01	; 1
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	e2 e9       	ldi	r30, 0x92	; 146
+  7c:	f2 e0       	ldi	r31, 0x02	; 2
+  7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
+  80:	05 90       	lpm	r0, Z+
+  82:	0d 92       	st	X+, r0
+  84:	a0 31       	cpi	r26, 0x10	; 16
+  86:	b1 07       	cpc	r27, r17
+  88:	d9 f7       	brne	.-10     	; 0x80 <__do_copy_data+0xc>
+  8a:	0e 94 dc 00 	call	0x1b8	; 0x1b8 <main>
+  8e:	0c 94 47 01 	jmp	0x28e	; 0x28e <_exit>
+
+00000092 <__bad_interrupt>:
+  92:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000096 <prenderTodoElCirco>:
+};
+
+void prenderTodoElCirco(void)
+{
+	// LEDs del contador
+	DDRB = 0x3F;                          // PB0-PB5 salida
+  96:	8f e3       	ldi	r24, 0x3F	; 63
+  98:	84 b9       	out	0x04, r24	; 4
+	DDRC |= (1 << PC0) | (1 << PC1);      // PC0-PC1 salida
+  9a:	87 b1       	in	r24, 0x07	; 7
+  9c:	83 60       	ori	r24, 0x03	; 3
+  9e:	87 b9       	out	0x07, r24	; 7
+
+	// Botones
+	DDRC &= ~((1 << BOTON_SUBE) | (1 << BOTON_BAJA));
+  a0:	87 b1       	in	r24, 0x07	; 7
+  a2:	83 7f       	andi	r24, 0xF3	; 243
+  a4:	87 b9       	out	0x07, r24	; 7
+	PORTC |= (1 << BOTON_SUBE) | (1 << BOTON_BAJA);  // pull-up interno
+  a6:	88 b1       	in	r24, 0x08	; 8
+  a8:	8c 60       	ori	r24, 0x0C	; 12
+  aa:	88 b9       	out	0x08, r24	; 8
+
+	// Display
+	DDRD = 0xFF;                          // PORTD salida
+  ac:	8f ef       	ldi	r24, 0xFF	; 255
+  ae:	8a b9       	out	0x0a, r24	; 10
+	DDRC |= (1 << PC4) | (1 << PC5);      // selección de dígitos
+  b0:	87 b1       	in	r24, 0x07	; 7
+  b2:	80 63       	ori	r24, 0x30	; 48
+  b4:	87 b9       	out	0x07, r24	; 7
+
+	// Estados iniciales
+	PORTB = 0x00;
+  b6:	15 b8       	out	0x05, r1	; 5
+	PORTC &= ~((1 << PC0) | (1 << PC1));  // LEDs altos apagados
+  b8:	88 b1       	in	r24, 0x08	; 8
+  ba:	8c 7f       	andi	r24, 0xFC	; 252
+  bc:	88 b9       	out	0x08, r24	; 8
+	PORTD &= ~(1 << ALARMA);              // alarma apagada
+  be:	8b b1       	in	r24, 0x0b	; 11
+  c0:	8f 77       	andi	r24, 0x7F	; 127
+  c2:	8b b9       	out	0x0b, r24	; 11
+	PORTD = (PORTD & 0x80) | 0x7F;        // segmentos apagados, conserva D7
+  c4:	8b b1       	in	r24, 0x0b	; 11
+  c6:	8f 67       	ori	r24, 0x7F	; 127
+  c8:	8b b9       	out	0x0b, r24	; 11
+	PORTC &= ~((1 << PC4) | (1 << PC5));  // dígitos apagados
+  ca:	88 b1       	in	r24, 0x08	; 8
+  cc:	8f 7c       	andi	r24, 0xCF	; 207
+  ce:	88 b9       	out	0x08, r24	; 8
+  d0:	08 95       	ret
+
+000000d2 <activarPoderAnalogico>:
+}
+
+void activarPoderAnalogico(void)
+{
+	ADMUX = 0;
+  d2:	ec e7       	ldi	r30, 0x7C	; 124
+  d4:	f0 e0       	ldi	r31, 0x00	; 0
+  d6:	10 82       	st	Z, r1
+	ADMUX |= (1 << REFS0);                 // referencia AVcc
+  d8:	80 81       	ld	r24, Z
+  da:	80 64       	ori	r24, 0x40	; 64
+  dc:	80 83       	st	Z, r24
+	ADMUX |= (1 << MUX2) | (1 << MUX1);    // ADC6
+  de:	80 81       	ld	r24, Z
+  e0:	86 60       	ori	r24, 0x06	; 6
+  e2:	80 83       	st	Z, r24
+
+	ADCSRA = 0;
+  e4:	ea e7       	ldi	r30, 0x7A	; 122
+  e6:	f0 e0       	ldi	r31, 0x00	; 0
+  e8:	10 82       	st	Z, r1
+	ADCSRA |= (1 << ADEN);                 // habilitar ADC
+  ea:	80 81       	ld	r24, Z
+  ec:	80 68       	ori	r24, 0x80	; 128
+  ee:	80 83       	st	Z, r24
+	ADCSRA |= (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0); // prescaler 128
+  f0:	80 81       	ld	r24, Z
+  f2:	87 60       	ori	r24, 0x07	; 7
+  f4:	80 83       	st	Z, r24
+  f6:	08 95       	ret
+
+000000f8 <chismeAnalogico>:
+}
+
+uint16_t chismeAnalogico(void)
+{
+	ADCSRA |= (1 << ADSC);                 // iniciar conversión
+  f8:	ea e7       	ldi	r30, 0x7A	; 122
+  fa:	f0 e0       	ldi	r31, 0x00	; 0
+  fc:	80 81       	ld	r24, Z
+  fe:	80 64       	ori	r24, 0x40	; 64
+ 100:	80 83       	st	Z, r24
+	while (ADCSRA & (1 << ADSC));          // esperar fin
+ 102:	80 91 7a 00 	lds	r24, 0x007A	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+ 106:	86 fd       	sbrc	r24, 6
+ 108:	fc cf       	rjmp	.-8      	; 0x102 <chismeAnalogico+0xa>
+	return ADC;
+ 10a:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <__TEXT_REGION_LENGTH__+0x7f8078>
+ 10e:	90 91 79 00 	lds	r25, 0x0079	; 0x800079 <__TEXT_REGION_LENGTH__+0x7f8079>
+}
+ 112:	08 95       	ret
+
+00000114 <prenderLedsComoArbolNavidad>:
+
+void prenderLedsComoArbolNavidad(uint8_t numerito)
+{
+	// Bits 0-5
+	PORTB = (PORTB & 0xC0) | (numerito & 0x3F);
+ 114:	95 b1       	in	r25, 0x05	; 5
+ 116:	38 2f       	mov	r19, r24
+ 118:	90 7c       	andi	r25, 0xC0	; 192
+ 11a:	28 2f       	mov	r18, r24
+ 11c:	2f 73       	andi	r18, 0x3F	; 63
+ 11e:	92 2b       	or	r25, r18
+ 120:	95 b9       	out	0x05, r25	; 5
+
+	// Bit 6
+	if (numerito & (1 << 6))
+ 122:	86 ff       	sbrs	r24, 6
+ 124:	04 c0       	rjmp	.+8      	; 0x12e <prenderLedsComoArbolNavidad+0x1a>
+	PORTC |= (1 << PC0);
+ 126:	88 b1       	in	r24, 0x08	; 8
+ 128:	81 60       	ori	r24, 0x01	; 1
+ 12a:	88 b9       	out	0x08, r24	; 8
+ 12c:	03 c0       	rjmp	.+6      	; 0x134 <prenderLedsComoArbolNavidad+0x20>
+	else
+	PORTC &= ~(1 << PC0);
+ 12e:	88 b1       	in	r24, 0x08	; 8
+ 130:	8e 7f       	andi	r24, 0xFE	; 254
+ 132:	88 b9       	out	0x08, r24	; 8
+
+	// Bit 7
+	if (numerito & (1 << 7))
+ 134:	33 23       	and	r19, r19
+ 136:	24 f4       	brge	.+8      	; 0x140 <prenderLedsComoArbolNavidad+0x2c>
+	PORTC |= (1 << PC1);
+ 138:	88 b1       	in	r24, 0x08	; 8
+ 13a:	82 60       	ori	r24, 0x02	; 2
+ 13c:	88 b9       	out	0x08, r24	; 8
+ 13e:	08 95       	ret
+	else
+	PORTC &= ~(1 << PC1);
+ 140:	88 b1       	in	r24, 0x08	; 8
+ 142:	8d 7f       	andi	r24, 0xFD	; 253
+ 144:	88 b9       	out	0x08, r24	; 8
+ 146:	08 95       	ret
+
+00000148 <apagarElShow>:
+}
+
+void apagarElShow(void)
+{
+	// En tu montaje actual estás activando los dígitos con HIGH
+	PORTC &= ~((1 << PC4) | (1 << PC5));
+ 148:	88 b1       	in	r24, 0x08	; 8
+ 14a:	8f 7c       	andi	r24, 0xCF	; 207
+ 14c:	88 b9       	out	0x08, r24	; 8
+ 14e:	08 95       	ret
+
+00000150 <presumirHex>:
+}
+
+void presumirHex(uint8_t valor_hex)
+{
+ 150:	cf 93       	push	r28
+ 152:	df 93       	push	r29
+	uint8_t chisme_alto = (valor_hex >> 4) & 0x0F;
+ 154:	d8 2f       	mov	r29, r24
+ 156:	d2 95       	swap	r29
+ 158:	df 70       	andi	r29, 0x0F	; 15
+	uint8_t chisme_bajo = valor_hex & 0x0F;
+ 15a:	c8 2f       	mov	r28, r24
+ 15c:	cf 70       	andi	r28, 0x0F	; 15
+
+	// Dígito izquierdo
+	apagarElShow();
+ 15e:	0e 94 a4 00 	call	0x148	; 0x148 <apagarElShow>
+	PORTD = (PORTD & 0x80) | (numeritos_locos[chisme_alto] & 0x7F);
+ 162:	9b b1       	in	r25, 0x0b	; 11
+ 164:	ed 2f       	mov	r30, r29
+ 166:	f0 e0       	ldi	r31, 0x00	; 0
+ 168:	e0 50       	subi	r30, 0x00	; 0
+ 16a:	ff 4f       	sbci	r31, 0xFF	; 255
+ 16c:	80 81       	ld	r24, Z
+ 16e:	90 78       	andi	r25, 0x80	; 128
+ 170:	8f 77       	andi	r24, 0x7F	; 127
+ 172:	89 2b       	or	r24, r25
+ 174:	8b b9       	out	0x0b, r24	; 11
+	PORTC |= (1 << PC4);
+ 176:	88 b1       	in	r24, 0x08	; 8
+ 178:	80 61       	ori	r24, 0x10	; 16
+ 17a:	88 b9       	out	0x08, r24	; 8
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 17c:	8f e3       	ldi	r24, 0x3F	; 63
+ 17e:	9f e1       	ldi	r25, 0x1F	; 31
+ 180:	01 97       	sbiw	r24, 0x01	; 1
+ 182:	f1 f7       	brne	.-4      	; 0x180 <presumirHex+0x30>
+ 184:	00 c0       	rjmp	.+0      	; 0x186 <presumirHex+0x36>
+ 186:	00 00       	nop
+	_delay_ms(2);
+
+	// Dígito derecho
+	apagarElShow();
+ 188:	0e 94 a4 00 	call	0x148	; 0x148 <apagarElShow>
+	PORTD = (PORTD & 0x80) | (numeritos_locos[chisme_bajo] & 0x7F);
+ 18c:	9b b1       	in	r25, 0x0b	; 11
+ 18e:	ec 2f       	mov	r30, r28
+ 190:	f0 e0       	ldi	r31, 0x00	; 0
+ 192:	e0 50       	subi	r30, 0x00	; 0
+ 194:	ff 4f       	sbci	r31, 0xFF	; 255
+ 196:	80 81       	ld	r24, Z
+ 198:	90 78       	andi	r25, 0x80	; 128
+ 19a:	8f 77       	andi	r24, 0x7F	; 127
+ 19c:	89 2b       	or	r24, r25
+ 19e:	8b b9       	out	0x0b, r24	; 11
+	PORTC |= (1 << PC5);
+ 1a0:	88 b1       	in	r24, 0x08	; 8
+ 1a2:	80 62       	ori	r24, 0x20	; 32
+ 1a4:	88 b9       	out	0x08, r24	; 8
+ 1a6:	8f e3       	ldi	r24, 0x3F	; 63
+ 1a8:	9f e1       	ldi	r25, 0x1F	; 31
+ 1aa:	01 97       	sbiw	r24, 0x01	; 1
+ 1ac:	f1 f7       	brne	.-4      	; 0x1aa <presumirHex+0x5a>
+ 1ae:	00 c0       	rjmp	.+0      	; 0x1b0 <presumirHex+0x60>
+ 1b0:	00 00       	nop
+	_delay_ms(2);
+}
+ 1b2:	df 91       	pop	r29
+ 1b4:	cf 91       	pop	r28
+ 1b6:	08 95       	ret
+
+000001b8 <main>:
+	uint8_t viejo_baja = 1;
+
+	uint16_t dato_del_pot = 0;
+	uint8_t version_hex_pro = 0;
+
+	prenderTodoElCirco();
+ 1b8:	0e 94 4b 00 	call	0x96	; 0x96 <prenderTodoElCirco>
+	activarPoderAnalogico();
+ 1bc:	0e 94 69 00 	call	0xd2	; 0xd2 <activarPoderAnalogico>
+	prenderLedsComoArbolNavidad(contador_loco);
+ 1c0:	80 e0       	ldi	r24, 0x00	; 0
+ 1c2:	0e 94 8a 00 	call	0x114	; 0x114 <prenderLedsComoArbolNavidad>
+
+int main(void)
+{
+	uint8_t contador_loco = 0;
+	uint8_t viejo_sube = 1;
+	uint8_t viejo_baja = 1;
+ 1c6:	11 e0       	ldi	r17, 0x01	; 1
+}
+
+int main(void)
+{
+	uint8_t contador_loco = 0;
+	uint8_t viejo_sube = 1;
+ 1c8:	21 e0       	ldi	r18, 0x01	; 1
+	_delay_ms(2);
+}
+
+int main(void)
+{
+	uint8_t contador_loco = 0;
+ 1ca:	e1 2c       	mov	r14, r1
+ 1cc:	02 c0       	rjmp	.+4      	; 0x1d2 <main+0x1a>
+ 1ce:	20 2f       	mov	r18, r16
+ 1d0:	1f 2d       	mov	r17, r15
+	activarPoderAnalogico();
+	prenderLedsComoArbolNavidad(contador_loco);
+
+	while (1)
+	{
+		uint8_t sube = (PINC & (1 << BOTON_SUBE)) ? 1 : 0;
+ 1d2:	96 b1       	in	r25, 0x06	; 6
+ 1d4:	81 e0       	ldi	r24, 0x01	; 1
+ 1d6:	39 2f       	mov	r19, r25
+ 1d8:	34 70       	andi	r19, 0x04	; 4
+ 1da:	92 ff       	sbrs	r25, 2
+ 1dc:	80 e0       	ldi	r24, 0x00	; 0
+ 1de:	08 2f       	mov	r16, r24
+		uint8_t baja = (PINC & (1 << BOTON_BAJA)) ? 1 : 0;
+ 1e0:	c6 b1       	in	r28, 0x06	; 6
+ 1e2:	c8 70       	andi	r28, 0x08	; 8
+ 1e4:	d0 e0       	ldi	r29, 0x00	; 0
+ 1e6:	81 e0       	ldi	r24, 0x01	; 1
+ 1e8:	20 97       	sbiw	r28, 0x00	; 0
+ 1ea:	09 f4       	brne	.+2      	; 0x1ee <main+0x36>
+ 1ec:	80 e0       	ldi	r24, 0x00	; 0
+ 1ee:	f8 2e       	mov	r15, r24
+
+		// SUBIR
+		if ((viejo_sube == 1) && (sube == 0))
+ 1f0:	21 30       	cpi	r18, 0x01	; 1
+ 1f2:	e1 f4       	brne	.+56     	; 0x22c <main+0x74>
+ 1f4:	31 11       	cpse	r19, r1
+ 1f6:	1a c0       	rjmp	.+52     	; 0x22c <main+0x74>
+ 1f8:	2f ef       	ldi	r18, 0xFF	; 255
+ 1fa:	89 ef       	ldi	r24, 0xF9	; 249
+ 1fc:	90 e0       	ldi	r25, 0x00	; 0
+ 1fe:	21 50       	subi	r18, 0x01	; 1
+ 200:	80 40       	sbci	r24, 0x00	; 0
+ 202:	90 40       	sbci	r25, 0x00	; 0
+ 204:	e1 f7       	brne	.-8      	; 0x1fe <main+0x46>
+ 206:	00 c0       	rjmp	.+0      	; 0x208 <main+0x50>
+ 208:	00 00       	nop
+		{
+			_delay_ms(20);
+			if (!(PINC & (1 << BOTON_SUBE)))
+ 20a:	32 99       	sbic	0x06, 2	; 6
+ 20c:	0f c0       	rjmp	.+30     	; 0x22c <main+0x74>
+			{
+				contador_loco++;
+ 20e:	e3 94       	inc	r14
+				prenderLedsComoArbolNavidad(contador_loco);
+ 210:	8e 2d       	mov	r24, r14
+ 212:	0e 94 8a 00 	call	0x114	; 0x114 <prenderLedsComoArbolNavidad>
+
+				while (!(PINC & (1 << BOTON_SUBE)));
+ 216:	32 9b       	sbis	0x06, 2	; 6
+ 218:	fe cf       	rjmp	.-4      	; 0x216 <main+0x5e>
+ 21a:	2f ef       	ldi	r18, 0xFF	; 255
+ 21c:	89 ef       	ldi	r24, 0xF9	; 249
+ 21e:	90 e0       	ldi	r25, 0x00	; 0
+ 220:	21 50       	subi	r18, 0x01	; 1
+ 222:	80 40       	sbci	r24, 0x00	; 0
+ 224:	90 40       	sbci	r25, 0x00	; 0
+ 226:	e1 f7       	brne	.-8      	; 0x220 <main+0x68>
+ 228:	00 c0       	rjmp	.+0      	; 0x22a <main+0x72>
+ 22a:	00 00       	nop
+				_delay_ms(20);
+			}
+		}
+
+		// BAJAR
+		if ((viejo_baja == 1) && (baja == 0))
+ 22c:	11 30       	cpi	r17, 0x01	; 1
+ 22e:	e1 f4       	brne	.+56     	; 0x268 <main+0xb0>
+ 230:	cd 2b       	or	r28, r29
+ 232:	d1 f4       	brne	.+52     	; 0x268 <main+0xb0>
+ 234:	2f ef       	ldi	r18, 0xFF	; 255
+ 236:	89 ef       	ldi	r24, 0xF9	; 249
+ 238:	90 e0       	ldi	r25, 0x00	; 0
+ 23a:	21 50       	subi	r18, 0x01	; 1
+ 23c:	80 40       	sbci	r24, 0x00	; 0
+ 23e:	90 40       	sbci	r25, 0x00	; 0
+ 240:	e1 f7       	brne	.-8      	; 0x23a <main+0x82>
+ 242:	00 c0       	rjmp	.+0      	; 0x244 <main+0x8c>
+ 244:	00 00       	nop
+		{
+			_delay_ms(20);
+			if (!(PINC & (1 << BOTON_BAJA)))
+ 246:	33 99       	sbic	0x06, 3	; 6
+ 248:	0f c0       	rjmp	.+30     	; 0x268 <main+0xb0>
+			{
+				contador_loco--;
+ 24a:	ea 94       	dec	r14
+				prenderLedsComoArbolNavidad(contador_loco);
+ 24c:	8e 2d       	mov	r24, r14
+ 24e:	0e 94 8a 00 	call	0x114	; 0x114 <prenderLedsComoArbolNavidad>
+
+				while (!(PINC & (1 << BOTON_BAJA)));
+ 252:	33 9b       	sbis	0x06, 3	; 6
+ 254:	fe cf       	rjmp	.-4      	; 0x252 <main+0x9a>
+ 256:	2f ef       	ldi	r18, 0xFF	; 255
+ 258:	89 ef       	ldi	r24, 0xF9	; 249
+ 25a:	90 e0       	ldi	r25, 0x00	; 0
+ 25c:	21 50       	subi	r18, 0x01	; 1
+ 25e:	80 40       	sbci	r24, 0x00	; 0
+ 260:	90 40       	sbci	r25, 0x00	; 0
+ 262:	e1 f7       	brne	.-8      	; 0x25c <main+0xa4>
+ 264:	00 c0       	rjmp	.+0      	; 0x266 <main+0xae>
+ 266:	00 00       	nop
+
+		viejo_sube = sube;
+		viejo_baja = baja;
+
+		// Leer ADC
+		dato_del_pot = chismeAnalogico();
+ 268:	0e 94 7c 00 	call	0xf8	; 0xf8 <chismeAnalogico>
+
+		// Pasar de 10 bits (0-1023) a 8 bits (0-255)
+		version_hex_pro = dato_del_pot >> 2;
+ 26c:	96 95       	lsr	r25
+ 26e:	87 95       	ror	r24
+ 270:	96 95       	lsr	r25
+ 272:	87 95       	ror	r24
+ 274:	c8 2f       	mov	r28, r24
+
+		// Mostrar en hexadecimal
+		presumirHex(version_hex_pro);
+ 276:	0e 94 a8 00 	call	0x150	; 0x150 <presumirHex>
+
+		// Comparación ADC vs contador
+		if (version_hex_pro > contador_loco)
+ 27a:	ec 16       	cp	r14, r28
+ 27c:	20 f4       	brcc	.+8      	; 0x286 <main+0xce>
+		{
+			PORTD |= (1 << ALARMA);    // encender alarma en D7
+ 27e:	8b b1       	in	r24, 0x0b	; 11
+ 280:	80 68       	ori	r24, 0x80	; 128
+ 282:	8b b9       	out	0x0b, r24	; 11
+ 284:	a4 cf       	rjmp	.-184    	; 0x1ce <main+0x16>
+		}
+		else
+		{
+			PORTD &= ~(1 << ALARMA);   // apagar alarma en D7
+ 286:	8b b1       	in	r24, 0x0b	; 11
+ 288:	8f 77       	andi	r24, 0x7F	; 127
+ 28a:	8b b9       	out	0x0b, r24	; 11
+ 28c:	a0 cf       	rjmp	.-192    	; 0x1ce <main+0x16>
+
+0000028e <_exit>:
+ 28e:	f8 94       	cli
+
+00000290 <__stop_program>:
+ 290:	ff cf       	rjmp	.-2      	; 0x290 <__stop_program>
